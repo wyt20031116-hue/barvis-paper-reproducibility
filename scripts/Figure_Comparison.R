@@ -34,8 +34,8 @@ dir.create(
 # 2. Figure dimensions
 # ============================================================
 
-# All eight figures use the same square PDF canvas.
-# Dimensions are in inches; area is 100 square inches.
+# All eight figures use the same PDF canvas.
+# Dimensions are in inches; area is 54 square inches.
 
 figure_width <- 9
 figure_height <- 6
@@ -181,7 +181,7 @@ p_luades_ridge <- barviz::bar_ridge(
   P_luades,
   order = luades_order,
   label_size = luades_font_size,
-  spacing = 0.75,
+  spacing = 0.75
 )
 
 save_pdf(
@@ -596,4 +596,6 @@ cat(
 
 # Open output folder on macOS
 
-system2("open", shQuote(output_dir))
+if (Sys.info()[["sysname"]] == "Darwin") {
+  system2("open", shQuote(output_dir))
+}
