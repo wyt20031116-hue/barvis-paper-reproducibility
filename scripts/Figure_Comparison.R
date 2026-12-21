@@ -6,17 +6,14 @@ library(gemtc)
 library(netmeta)
 library(ggplot2)
 
-library(barvis)
+library(barviz)
 
 
 # ============================================================
 # 1. Output directories
 # ============================================================
 
-output_dir <- path.expand(
-  "~/Desktop/NMA/Figure_Comparison"
-)
-
+output_dir <- file.path("reproduced", "figures")
 luades_dir <- file.path(output_dir, "LuAdes")
 ramsberg_dir <- file.path(output_dir, "Ramsberg")
 
@@ -95,7 +92,7 @@ get_order <- function(P) {
 
 # ============================================================
 # PART I: LU-ADES
-# All four figures generated using barvis
+# All four figures generated using barviz
 # ============================================================
 
 
@@ -144,10 +141,10 @@ print(luades_order)
 
 
 # ------------------------------------------------------------
-# 7. Stacked bar chart - barvis
+# 7. Stacked bar chart - barviz
 # ------------------------------------------------------------
 
-p_luades_stacked <- barvis::bar_stacked(
+p_luades_stacked <- barviz::bar_stacked(
   P_luades,
   order = luades_order,
   label_size = luades_font_size
@@ -159,10 +156,10 @@ save_pdf(
 
 
 # ------------------------------------------------------------
-# 8. Rankograms - barvis
+# 8. Rankograms - barviz
 # ------------------------------------------------------------
 
-p_luades_rankogram <- barvis::bar_ranko(
+p_luades_rankogram <- barviz::bar_ranko(
   P_luades,
   order = luades_order,
   label_size = luades_font_size,
@@ -177,10 +174,10 @@ save_pdf(
 
 
 # ------------------------------------------------------------
-# 9. Bar-based ridgeline - barvis
+# 9. Bar-based ridgeline - barviz
 # ------------------------------------------------------------
 
-p_luades_ridge <- barvis::bar_ridge(
+p_luades_ridge <- barviz::bar_ridge(
   P_luades,
   order = luades_order,
   label_size = luades_font_size,
@@ -194,10 +191,10 @@ save_pdf(
 
 
 # ------------------------------------------------------------
-# 10. Bar-based violin - barvis
+# 10. Bar-based violin - barviz
 # ------------------------------------------------------------
 
-p_luades_violin <- barvis::bar_violin(
+p_luades_violin <- barviz::bar_violin(
   P_luades,
   order = luades_order,
   label_size = luades_font_size,
@@ -213,17 +210,14 @@ save_pdf(
 
 # ============================================================
 # PART II: RAMSBERG
-# gemtc, netmeta and barvis
+# gemtc, netmeta and barviz
 # ============================================================
 
 
 # ------------------------------------------------------------
 # 11. Load existing Ramsberg posterior samples
 # ------------------------------------------------------------
-
-ramsberg_source <- path.expand(
-  "~/Desktop/NMA/Ramsberg2012_geomcol_rank_plots"
-)
+ramsberg_source <- "data"
 
 result_ramsberg <- readRDS(
   file.path(
@@ -365,21 +359,21 @@ print(data.frame(
   Treatment = ramsberg_order
 ))
 
-# Probability matrix for barvis
+# Probability matrix for barviz
 
-P_ramsberg_barvis <- P_ramsberg[
+P_ramsberg_barviz <- P_ramsberg[
   ramsberg_ids, ,
   drop = FALSE
 ]
 
-rownames(P_ramsberg_barvis) <- ramsberg_order
+rownames(P_ramsberg_barviz) <- ramsberg_order
 
 # Preserve gemtc plotting class while using the same
 # treatment order and labels as the other figures.
 
 ranks_plot <- ranks
 
-ranks_plot[,] <- P_ramsberg_barvis
+ranks_plot[,] <- P_ramsberg_barviz
 
 rownames(ranks_plot) <- ramsberg_order
 
@@ -469,7 +463,7 @@ rownames(ranks2_plot$cumrank.matrix.common) <-
 stopifnot(
   isTRUE(all.equal(
     unname(ranks2_plot$ranking.matrix.common),
-    unname(P_ramsberg_barvis),
+    unname(P_ramsberg_barviz),
     tolerance = 1e-6
   ))
 )
@@ -491,11 +485,11 @@ save_pdf(
 
 
 # ------------------------------------------------------------
-# 18. Bar-based ridgeline - barvis
+# 18. Bar-based ridgeline - barviz
 # ------------------------------------------------------------
 
-p_ramsberg_ridge <- barvis::bar_ridge(
-  P_ramsberg_barvis,
+p_ramsberg_ridge <- barviz::bar_ridge(
+  P_ramsberg_barviz,
   order = ramsberg_order,
   spacing = 0.15,
   label_size = font_size
@@ -508,11 +502,11 @@ save_pdf(
 
 
 # ------------------------------------------------------------
-# 19. Bar-based violin - barvis
+# 19. Bar-based violin - barviz
 # ------------------------------------------------------------
 
-p_ramsberg_violin <- barvis::bar_violin(
-  P_ramsberg_barvis,
+p_ramsberg_violin <- barviz::bar_violin(
+  P_ramsberg_barviz,
   order = ramsberg_order,
   spacing = 0.35,
   label_size = font_size,
@@ -547,14 +541,14 @@ figure_dimensions <- data.frame(
   ),
   
   Package = c(
-    "barvis",
-    "barvis",
-    "barvis",
-    "barvis",
+    "barviz",
+    "barviz",
+    "barviz",
+    "barviz",
     "gemtc",
     "netmeta",
-    "barvis",
-    "barvis"
+    "barviz",
+    "barviz"
   ),
   
   Width = rep(figure_width, 8),
