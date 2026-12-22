@@ -8,6 +8,8 @@ The paper compares bar-based ridgeline and violin plots with rankograms and stac
 
 ```text
 data/
+  nmadb_Ramsberg2012_record.rds
+  gemtc_arm_data.csv
   gemtc_model_result.rds
   gemtc_treatments.rds
 scripts/
@@ -22,7 +24,7 @@ results/
   model_session_info.txt
 ```
 
-- [data/](data/) contains the fitted Ramsberg model (including its input network and posterior samples) and the treatment ID-to-name mapping used in the figures.
+- [data/](data/) contains the archived original Ramsberg database record, the prepared arm-level CSV, the original fitted model (including its input network and posterior samples), and the treatment ID-to-name mapping used in the figures.
 - [scripts/](scripts/) contains the model-fitting and figure-generation code.
 - [figures/](figures/) contains the four PDF figures for each dataset.
 - [results/](results/) records the MCMC diagnostics, model-fitting software versions, and figure dimensions.
@@ -35,20 +37,20 @@ Install [R](https://www.r-project.org/) and [JAGS](https://mcmc-jags.sourceforge
 install.packages(c("gemtc", "netmeta", "ggplot2", "gridExtra", "coda", "remotes"))
 
 # Additional packages for refitting the Ramsberg model from the source data:
-install.packages(c("nmadb", "tidyverse"))
+install.packages("tidyverse")
 ```
 
-Install the development version of `barviz` from its separate GitHub repository. The following command installs a fixed package snapshot after the rename from `barvis` to `barviz`. The exact snapshot originally used to generate the committed figures was not recorded separately.
+Install the development version of `barviz` from its separate GitHub repository. The following command installs the fixed package snapshot for regenerating the revised figures. This snapshot uses `Rank` as the rank-axis title and increases the space above the violin plots to accommodate spacing annotations. The exact package snapshot used to generate the earlier figures was not recorded separately.
 
 ```r
 remotes::install_github(
   "wyt20031116-hue/barviz",
-  ref = "7e7096344cccd91948575368a8b3d3893adbc75e",
-  upgrade = "never"
+  ref = "292fe9f121425a149e40858a768626cb99988840",
+  upgrade = FALSE
 )
 ```
 
-The package repository is public. Access to this reproducibility repository may require authorization if it is private.
+The package repository is public. Access to this reproducibility repository may require authorization if it is private. The `nmadb` package and its online database are not required to reproduce either the figures or the Ramsberg model.
 
 The original Ramsberg model-fitting session used R 4.6.0, gemtc 1.1-2, coda 0.19-4.1, nmadb 1.2.0, and rjags 4-17. The full session record is available in [model_session_info.txt](results/model_session_info.txt). This session also recorded netmeta 3.7-0 and ggplot2 4.0.3. Matching software versions is recommended when refitting models or comparing output.
 
@@ -68,20 +70,37 @@ No model refitting or separate data download is needed for this example.
 
 ### Ramsberg et al. (2012) antidepressant dataset
 
-The Ramsberg remission dataset contains 87 studies and 17 treatments. The model-fitting script retrieves the NMA database record using `nmadb::readByID(501376)`, constructs arm-level remission data, and checks the treatment mapping and network structure.
+The remission dataset from [Ramsberg et al. (2012)](https://doi.org/10.1371/journal.pone.0042003) contains 87 studies, 17 treatments, and 174 treatment arms. The original data were retrieved from the NMA database through `nmadb::readByID(501376)` and archived locally at the time of analysis.
 
-A copy of the previously fitted model and the treatment mapping is supplied in [data/](data/), so the figures can be generated without downloading the database or rerunning MCMC.
+The archived database record, [nmadb_Ramsberg2012_record.rds](data/nmadb_Ramsberg2012_record.rds), contains the original study-arm observations and embedded treatment-code mapping. The online database could not be accessed during a later reproducibility check. The model-fitting script therefore reads the archived record directly and performs the original data preparation and validation steps, without requiring a live database connection.
+
+[gemtc_arm_data.csv](data/gemtc_arm_data.csv) contains the prepared arm-level observations (`study`, `treatment`, `responders`, and `sampleSize`). A copy of the original fitted model and the treatment mapping is also supplied in [data/](data/), so the figures can be generated without rerunning MCMC. The prepared CSV is provided for inspection; the model-fitting script starts from the original archived record rather than from the CSV.
+
+The reconstructed arm-level data were verified against both the archived prepared data and the network input stored in the original fitted model. Both comparisons were exact.
 
 ## Reproducing the figures from the saved posterior samples
 
 Clone or download this repository and open R in its root directory. This is the recommended route for reproducing the figures from the original posterior draws.
 
-Run [Figure_Comparison.R](scripts/Figure_Comparison.R) with the repository root as your working directory:
-
+After installing the pinned package above, restart your R session and confirm that the installed GitHub commit matches the required snapshot. Run [Figure_Comparison.R](scripts/Figure_Comparison.R) from the repository root:
 
 ```r
+library(barviz)
+
+stopifnot(
+  identical(
+    unname(utils::packageDescription("barviz", fields = "RemoteSha")),
+    "292fe9f121425a149e40858a768626cb99988840"
+  )
+)
+
+# Confirm that package session metadata can be read.
+sessionInfo()
+
 source("scripts/Figure_Comparison.R")
 ```
+
+If the commit does not match, reinstall the pinned package in a fresh R session (use `force = TRUE` in `remotes::install_github()` if necessary). The package version number alone does not distinguish development snapshots.
 
 The script computes posterior ranking probabilities, orders the treatments by decreasing SUCRA (surface under the cumulative ranking curve), and generates four figures for each dataset. Rank 1 denotes the most favorable treatment rank. The Ramsberg script also checks that the ranking probabilities calculated from the same posterior draws by gemtc and netmeta agree to numerical tolerance.
 
@@ -98,9 +117,51 @@ All eight figures use a 9 × 6 inch PDF canvas (54 square inches). This ensures 
 | Bar-based ridgeline | barviz | barviz |
 | Bar-based violin | barviz | barviz |
 
+## Updating the paper figures after a package revision
+
+For maintainers, first regenerate all eight PDFs using the saved posterior samples and the pinned `barviz` snapshot above. No MCMC refitting is required. Review the new PDFs for readable treatment labels, complete arrow annotations, and the expected axis titles before replacing the committed figures.
+
+Six figures use `barviz`; the Ramsberg stacked bar chart and rankograms continue to use `gemtc` and `netmeta`, respectively. The script retains the original treatment ordering, spacing settings, and 9 × 6 inch PDF dimensions.
+
+After a successful run and visual review, copy the eight updated PDFs to their existing locations:
+
+```r
+figure_names <- c(
+  "01_Stacked_Bar.pdf",
+  "02_Rankogram.pdf",
+  "03_Ridgeline.pdf",
+  "04_Violin.pdf"
+)
+
+figure_paths <- file.path(
+  rep(c("LuAdes", "Ramsberg"), each = 4),
+  rep(figure_names, times = 2)
+)
+
+new_files <- file.path("reproduced", "figures", figure_paths)
+target_files <- file.path("figures", figure_paths)
+
+stopifnot(all(file.exists(new_files)))
+stopifnot(all(file.copy(new_files, target_files, overwrite = TRUE)))
+
+# Keep the software record for figure generation separate from model fitting.
+stopifnot(file.copy(
+  "reproduced/figures/Session_Info.txt",
+  "results/figure_session_info.txt",
+  overwrite = TRUE
+))
+stopifnot(file.copy(
+  "reproduced/figures/Figure_Dimensions.csv",
+  "results/Figure_Dimensions.csv",
+  overwrite = TRUE
+))
+```
+
+Commit the updated PDFs, figure-generation software record, figure dimensions, and this README to the reproducibility repository. If the plotting script itself has changed, commit it as well. Do not replace the original fitted model, treatment mapping, or model-fitting software record solely because the plotting package has changed.
+
 ## Refitting the Ramsberg model (optional)
 
-The [generate_Ramsberg2012_model_data.R](scripts/generate_Ramsberg2012_model_data.R) script downloads the source dataset, constructs the NMA model, fits it with JAGS, saves the posterior draws and treatment mapping, and calculates convergence diagnostics.
+The [generate_Ramsberg2012_model_data.R](scripts/generate_Ramsberg2012_model_data.R) script reads the archived original database record from `data/nmadb_Ramsberg2012_record.rds`, reconstructs the arm-level data and treatment mapping, constructs the NMA model, fits it with JAGS, saves the posterior draws, and calculates convergence diagnostics. No connection to the online NMA database is needed.
 
 Run from the repository root. The newly fitted model, treatment mapping, input data, convergence diagnostics, and session information are saved under `reproduced/ramsberg_model/`, leaving the original files in `data/` and `results/` unchanged:
 
@@ -128,7 +189,50 @@ Study-specific baselines and basic treatment effects have normal priors centered
 
 The script reports potential scale reduction factors (PSRFs) and effective sample sizes (ESS). The convergence diagnostics for the saved fit are available in [MCMC_diagnostics.csv](results/MCMC_diagnostics.csv).
 
-To generate figures from a new fit, set `ramsberg_source <- file.path("reproduced", "ramsberg_model")` in the figure script before running it again. Refitting may produce different posterior draws across software versions or platforms even with fixed random seeds. Use the supplied RDS files to reproduce the ranking probabilities underlying the original figures.
+### Verification against the original analysis
+
+After refitting the model, the posterior MCMC sample matrices and the ranking probability matrices can be compared with those from the original analysis:
+
+```r
+result_original <- readRDS("data/gemtc_model_result.rds")
+
+result_refitted <- readRDS(
+  "reproduced/ramsberg_model/gemtc_model_result.rds"
+)
+
+# Compare the posterior MCMC sample matrices.
+identical(
+  as.matrix(result_original$samples),
+  as.matrix(result_refitted$samples)
+)
+
+# Compare ranking probabilities using the same rank direction.
+P_original <- as.matrix(gemtc::rank.probability(
+  result_original,
+  preferredDirection = 1
+))
+
+P_refitted <- as.matrix(gemtc::rank.probability(
+  result_refitted,
+  preferredDirection = 1
+))
+
+stopifnot(
+  setequal(rownames(P_original), rownames(P_refitted)),
+  identical(colnames(P_original), colnames(P_refitted))
+)
+
+P_refitted <- P_refitted[rownames(P_original), , drop = FALSE]
+
+max(abs(P_original - P_refitted))
+mean(abs(P_original - P_refitted))
+```
+
+In the authors' validation run, the posterior MCMC sample matrices were identical (`TRUE`), and all 289 posterior ranking probabilities agreed exactly. Both the maximum and mean absolute differences were zero. The refitted model had a maximum PSRF of approximately 1.00057 and a minimum effective sample size of approximately 7,363 across the 16 monitored treatment-effect parameters.
+
+These results demonstrate exact reproduction in the tested software environment. Different R, gemtc, or JAGS versions and platforms may produce different posterior draws even with fixed random seeds. The original fitted model is retained as a reference rather than overwritten by the refitted model.
+
+To generate figures from a new fit, set `ramsberg_source <- file.path("reproduced", "ramsberg_model")` in the figure script before running it again. To reproduce the original paper figures directly, use the supplied fitted model in `data/`.
 
 ## Authors
 
@@ -137,3 +241,4 @@ To generate figures from a new fit, set `ramsberg_source <- file.path("reproduce
 - Matthias Schonlau
 
 University of Waterloo
+

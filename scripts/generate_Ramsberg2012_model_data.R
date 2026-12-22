@@ -7,15 +7,14 @@
 # ============================================================
 
 library(tidyverse)
-library(nmadb)
 library(gemtc)
 library(coda)  # MCMC convergence diagnostics
 
 project_dir <- file.path("reproduced", "ramsberg_model")
 dir.create(project_dir, recursive = TRUE, showWarnings = FALSE)
 
-# Load the Ramsberg 2012 remission dataset from nmadb.
-ramsberg <- readByID(501376)
+# Load the archived Ramsberg 2012 remission dataset.
+ramsberg <- readRDS("data/nmadb_Ramsberg2012_record.rds")
 ramsberg_dat <- as_tibble(ramsberg$data)
 
 # Recover the treatment-code mapping supplied with the record.
