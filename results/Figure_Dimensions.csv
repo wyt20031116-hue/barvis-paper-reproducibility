@@ -1,9 +1,9 @@
 "Dataset","Figure","Package","Width","Height","Area"
-"Lu-Ades","Stacked bar","barvis",9,6,54
-"Lu-Ades","Rankogram","barvis",9,6,54
-"Lu-Ades","Ridgeline","barvis",9,6,54
-"Lu-Ades","Violin","barvis",9,6,54
+"Lu-Ades","Stacked bar","barviz",9,6,54
+"Lu-Ades","Rankogram","barviz",9,6,54
+"Lu-Ades","Ridgeline","barviz",9,6,54
+"Lu-Ades","Violin","barviz",9,6,54
 "Ramsberg","Stacked bar","gemtc",9,6,54
 "Ramsberg","Rankogram","netmeta",9,6,54
-"Ramsberg","Ridgeline","barvis",9,6,54
-"Ramsberg","Violin","barvis",9,6,54
+"Ramsberg","Ridgeline","barviz",9,6,54
+"Ramsberg","Violin","barviz",9,6,54

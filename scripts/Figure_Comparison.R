@@ -199,14 +199,17 @@ p_luades_violin <- barviz::bar_violin(
   order = luades_order,
   label_size = luades_font_size,
   spacing = 1.5,
-  label_angle = 45
-)
+  label_angle = 0
+) +
+  ggplot2::scale_x_continuous(
+    breaks = seq_along(luades_order) * 1.5,
+    labels = gsub(" ", "\n", luades_order, fixed = TRUE)
+  )
 
 save_pdf(
   file.path(luades_dir, "04_Violin.pdf"),
   draw = function() print(p_luades_violin)
 )
-
 
 # ============================================================
 # PART II: RAMSBERG
@@ -397,7 +400,7 @@ save_pdf(
       ranks_plot,
       beside = FALSE,
       cex.names = 0.8,
-      ylab = "Posterior ranking probability",
+      ylab = "Ranking probability",
       legend.text = seq_len(ncol(ranks_plot)),
       args.legend = list(
         x = "topright",
