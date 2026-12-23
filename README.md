@@ -8,6 +8,8 @@ The paper compares bar-based ridgeline and violin plots with rankograms and stac
 
 ```text
 data/
+  Ramsberg2012_TableS2.doc
+  Ramsberg2012_TableS2.csv
   nmadb_Ramsberg2012_record.rds
   gemtc_arm_data.csv
   gemtc_model_result.rds
@@ -77,6 +79,8 @@ The archived database record, [nmadb_Ramsberg2012_record.rds](data/nmadb_Ramsber
 [gemtc_arm_data.csv](data/gemtc_arm_data.csv) contains the prepared arm-level observations (`study`, `treatment`, `responders`, and `sampleSize`). A copy of the original fitted model and the treatment mapping is also supplied in [data/](data/), so the figures can be generated without rerunning MCMC. The prepared CSV is provided for inspection; the model-fitting script starts from the original archived record rather than from the CSV.
 
 The reconstructed arm-level data were verified against both the archived prepared data and the network input stored in the original fitted model. Both comparisons were exact.
+
+The original published arm-level data are available in [Table S2](https://doi.org/10.1371/journal.pone.0042003.s002) of Ramsberg et al. (2012). A copy of the supplementary Word document ([Ramsberg2012_TableS2.doc](data/Ramsberg2012_TableS2.doc)) and its CSV transcription ([Ramsberg2012_TableS2.csv](data/Ramsberg2012_TableS2.csv)) are included in `data/`. We programmatically compared the published treatment identities, sample sizes, remission counts, and within-study treatment pairings with the data retrieved from `nmadb`. All 87 studies and 174 treatment arms matched exactly, after harmonizing treatment names and allowing for differences in study and arm order.
 
 ## Reproducing the figures from the saved posterior samples
 
