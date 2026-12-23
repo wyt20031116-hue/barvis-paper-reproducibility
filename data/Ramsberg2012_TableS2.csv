@@ -1,0 +1,89 @@
+Study,Reference,Drug 1,Drug 2,Setting,"Duration
+in weeks",N drug 1*,Remission drug 1**,N drug 2*,Remission drug 2**,Sponsor
+Schatzberg et al 2006,[1],Flouxetine,Venlafaxine,Outpatient,8,99,20,93,25,Wyeth
+Rudolph & Feiger 1999,[2],Flouxetine,Venlafaxine,Outpatient,8,103,23,95,35,Wyeth
+Rudolph & Feiger 1997,[3],Fluoxetine,Venlafaxine,Outpatient,12,170,58,171,60,GSK
+Alves et al 1999,[4],Fluoxetine,Venlafaxine,Outpatient,12,47,19,40,20,Pfizer
+Nemeroff & Thase 2007,[5],Fluoxetine,Venlafaxine,Outpatient,6,101,28,96,31,Wyeth
+De Nayer et al 2002,[6],Fluoxetine,Venlafaxine,Outpatient,12,67,27,64,38,Wyeth
+Costa e Silva 1998,[7],Fluoxetine,Venlafaxine,Outpatient,8,186,112,196,118,Wyeth
+Kornaat 1998,[8],Fluoxetine,Venlafaxine,Outpatient,8,77,14,79,19,Whyet
+S332,Unpublished,Flouxetine,Venlafaxine,Outpatient,6,23,10,24,9,n.r.
+Rudolph et al 1998,[9],Flouxetine,Venlafaxine,Outpatient,6,146,49,144,62,n.r.
+S606,Unpublished,Flouxetine,Venlafaxine,Outpatient,6,63,37,64,44,n.r.
+S102,Unpublished,Flouxetine,Venlafaxine,Outpatient,8,26,12,28,14,n.r.
+Dierick et al 1996,[10],Flouxetine,Venlafaxine,Outpatient,8,157,71,145,75,Wyeth
+Keller et al 2007,[11],Flouxetine,Venlafaxine,Outpatient,10,266,132,781,380,n.r.
+Mehtonen 2002,[12],Flouxetine,Venlafaxine,Outpatient,10,50,28,50,30,Wyeth
+Silverstone et al 1999,[13],Flouxetine,Venlafaxine,Outpatient,12,119,33,122,37,Wyeth
+Stevens 1997,[14],Flouxetine,Venlafaxine,Outpatient,12,114,26,102,26,Wyeth
+Tzanakaki et al 2000,[15],Fluoxetine,Venlafaxine,Inpatient,6,54,19,55,22,Wyeth
+Cantillon & Daley 2000,[16],Flouxetine,Venlafaxine,Inpatient,6,99,17,91,24,n.r.
+Clerc et al 1994,[17],Flouxetine,Venlafaxine,Inpatient,6,34,9,33,19,Wyeth
+Gagiano 1993,[18],Fluoxetine,Paroxetine,Outpatient,6,45,28,45,26,GSK
+Tignol 1993,[19],Fluoxetine,Paroxetine,Inpatient,6,87,42,89,47,GSK
+Geretsegger et al 1994,[20],Fluoxetine,Paroxetine,Both,6,52,9,54,11,GSK
+deWilde et al 1993,[21],Fluoxetine,Paroxetine,n.r.,6,50,19,49,22,GSK
+Hong et al 2003,[22],Fluoxetine,Mirtazapine,Outpatient,6,59,16,60,21,Organon
+Versiani et al 2005,[23],Fluoxetine,Mirtazapine,Inpatient,8,147,61,145,58,Organon
+Amini et al 2005,[24],Fluoxetine,Mirtazapine,Both,6,18,4,18,7,n.r.
+Wheatley et al 1998,[25],Fluoxetine,Mirtazapine,Both,6,63,16,60,14,Organon
+Kasper et al 2005,[26],Fluoxetine,Escitalopram,Both,8,164,49,170,68,Wyeth
+Goldstein et al 2002,[27],Fluoxetine,Duloxetine,Outpatient,8,33,10,66,28,Lilly
+Beasley et al 1993,[28],Flouxetine,Imipramine,Inpatient,6,56,12,62,21,Lilly
+Patris et al 1996,[29],Flouxetine,Citalopram,Outpatient,8,184,109,173,115,Lundbeck
+Ballus et al 2000,[30],Venlafaxine,Paroxetine,Outpatient,12,41,23,43,14,Wyeth
+McPartlin et al 1998,[31],Venlafaxine,Paroxetine,Outpatient,12,183,98,178,93,Whyet
+S349,Unpublished,Venlafaxine,Paroxetine,Outpatient,8,75,25,80,26,n.r.
+Casabona et al 2002,[32],Venlafaxine,Paroxetine,Outpatient,8,57,18,52,20,Wyeth
+Salinas 1997,[33],Venlafaxine,Paroxetine,Outpatient,8,161,82,80,30,Wyeth
+Dufour et al 2001,[34],Venlafaxine,Paroxetine,Outpatient,12,173,78,180,76,Lundbeck
+S632,Unpublished,Venlafaxine,Paroxetine,Inpatient,8,40,18,45,18,Lundbeck
+Shelton et al 2006,[35],Venlafaxine,Sertraline,Outpatient,8,76,37,82,31,Pfizer
+Sir et al 2005,[36],Venlafaxine,Sertraline,Outpatient,8,79,43,79,47,Pfizer
+Mehtonen et al 2000,[37],Venlafaxine,Sertraline,Outpatient,8,75,40,72,27,Wyeth
+S402,Unpublished,Venlafaxine,Sertraline,Inpatient,10,287,116,288,96,Wyeth
+S414,Unpublished,Venlafaxine,Sertraline,Inpatient,10,288,89,294,95,Wyeth
+Bielski et al 2004,[38],Venlafaxine,Escitalopram,Outpatient,8,100,31,98,35,Forest
+Montgomery et al 2004,[39],Venlafaxine,Escitalopram,Outpatient,8,142,99,146,102,n.r.
+Lenox-Smith et al 2001,[40],Venlafaxine,Citalopram,Inpatient,12,193,66,198,56,n.r.
+Guelfi et al 2001,[41],Venlafaxine,Mirtazapine,Inpatient,8,75,21,77,29,n.r.
+Gentil et al 2000,[42],Venlafaxine,Amitriptyline,Outpatient,8,57,33,59,32,Wyeth
+Perahia et al 2008,[43],Venlafaxine,Duloxetine,Outpatient,6,330,116,318,100,Lilly
+Hacket et al 1998,[44],Venlafaxine,Fluvoxamine,inpatient,6,77,38,34,12,n.r.
+HMAT study group A,Unpublished,Paroxetine,Duloxetine,Outpatient,8,87,31,81,23,Lilly
+Perahia et al 2006,[45],Paroxetine,Duloxetine,Outpatient,8,97,42,93,41,Lilly
+Goldstein et al 2004,[46],Paroxetine,Duloxetine,Outpatient,8,84,31,86,43,Lilly
+Detke et al 2004,[47],Paroxetine,Duloxetine,Outpatient,8,85,37,93,47,Lilly
+Lee et al 2007,[48],Paroxetine,Duloxetine,n.r.,8,240,121,238,117,n.r.
+Benkert et al 2000,[49],Paroxetine,Mirtazapine,Outpatient,6,123,42,127,52,Organon
+Schatzberg et al  2002,[50],Paroxetine,Mirtazapine,Outpatient,8,120,34,126,48,Organon
+Wade et al 2003,[51],Paroxetine,Mirtazapine,Outpatient,8,84,21,93,25,Organon
+Boulenger et al 2006,[52],Paroxetine,Escitalopram,Outpatient,12,223,114,228,143,Wyeth
+Baldwin et al 2006,[53],Paroxetine,Escitalopram,Both,8,156,96,165,93,Organon
+Arminen et al 1994,[54],Paroxetine,Imipramine,Inpatient,12,25,11,32,12,Organon
+29060/056/uk,Unpublished,Paroxetine,Dothiepin,n.r.,6,59,33,62,32,GSK
+Moon & Vince 1996,[55],Paroxetine,Lofepramine,Outpatient,6,60,33,62,32,GSK
+SER-CHN-1,Unpublished,Paroxetine,Amitriptyline,n.r.,6,113,54,118,40,GSK
+Åberg-Wistedt et al 2000,[56],Paroxetine,Sertraline,Outpatient,8,177,101,176,91,Pfizer
+Yoshimura et al 2007,[57],Paroxetine,Milnacipran,Both,8,21,12,21,10,Wyeth
+Laurelle et al 1991,[58],Paroxetine,Maprotilin,Inpatient,6,28,10,32,11,GSK
+Nierenberg et al 2007,[59],Escitalopram,Duloxetine,Outpatient,8,274,88,273,101,Lilly
+Jonas et al 2006,[60],Escitalopram,Duloxetine,Outpatient,8,136,54,126,45,Forest
+Wade et al 2007,[61],Escitalopram,Duloxetine,Outpatient,8,141,74,146,70,Lundbeck
+Khan et al 2007,[62],Escitalopram,Duloxetine,Outpatient,8,136,56,126,44,Organon
+Colonna et al 2005,[63],Escitalopram,Citalopram,Outpatient,8,165,91,174,78,Lundbeck
+Moore et al 2005,[64],Escitalopram,Citalopram,Outpatient,8,138,75,142,61,Lundbeck
+Lepola et al 2003,[65],Escitalopram,Citalopram,Outpatient,8,155,81,159,68,Lundbeck
+Ventura et al 2007,[66],Escitalopram,Sertraline,Outpatient,8,104,51,107,57,Forest
+van Amerongen et al 2002,[67],Milnicipran,Imipramine,Inpatient,6,53,30,56,29,Pierre Fabre
+Tignol et al 1998,[68],Milnicipran,Imipramine,Both,8,112,36,107,38,Lundbeck
+Behnke et al 2003,[69],Mirtazapine,Sertraline,Both,8,171,76,168,73,Pierre Fabre
+Rossini et al 2005,[70],Sertraline,Fluvoxamine,Inpatient,7,48,25,40,28,n.r.
+Wisner et al 2006,[71],Sertraline,Nortriptylin,Outpatient,8,55,25,54,26,Pfizer
+Keller et al 1998,[72],Sertraline,Imipramine,Outpatient,12,426,175,209,82,Wyeth
+Haffmans et al 1996,[73],Citalopram,Fluvoxamine,Both,6,108,15,109,9,Lundbeck
+Kyle et al 1998,[74],Citalopram,Amitriptyline,Outpatient,8,179,96,186,99,Lundbeck
+Birkenhäger et al 2004,[75],Fluvoxamine,Imipramine,Inpatient,6,68,10,70,16,Solvay
+Schwartz et al 2002,[76],Reboxetine,Venlafaxin,n.r.,8,80,20,87,21,n.r.
+Blier et al 2009,[77],Mirtazapine,Paroxetine,Both,6,21,4,19,5,Organon
