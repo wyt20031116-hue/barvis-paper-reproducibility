@@ -15,6 +15,7 @@ data/
   gemtc_model_result.rds
   gemtc_treatments.rds
 scripts/
+  verify_Ramsberg2012_data.R
   generate_Ramsberg2012_model_data.R
   Figure_Comparison.R
 figures/
@@ -24,18 +25,20 @@ results/
   Figure_Dimensions.csv
   MCMC_diagnostics.csv
   model_session_info.txt
+  figure_session_info.txt
 ```
 
-- [data/](data/) contains the archived original Ramsberg database record, the prepared arm-level CSV, the original fitted model (including its input network and posterior samples), and the treatment ID-to-name mapping used in the figures.
-- [scripts/](scripts/) contains the model-fitting and figure-generation code.
+- [data/](data/) contains the published Ramsberg Table S2 (Word and CSV), the archived Ramsberg database record, the prepared arm-level CSV, the original fitted model (including its input network and posterior samples), and the treatment ID-to-name mapping used in the figures.
+- [scripts/](scripts/) contains the data-verification, model-fitting, and figure-generation code.
 - [figures/](figures/) contains the four PDF figures for each dataset.
 - [results/](results/) records the MCMC diagnostics, model-fitting software versions, and figure dimensions.
 
 ## Software requirements
 
-Install [R](https://www.r-project.org/) and [JAGS](https://mcmc-jags.sourceforge.io/) before installing the R packages below. JAGS is required for fitting the Bayesian NMA model with `gemtc`.
+Install [R](https://www.r-project.org/) and [JAGS](https://mcmc-jags.sourceforge.io/) before installing the R packages below. The data-verification script only requires base R. JAGS is required for fitting the Bayesian NMA model with `gemtc`; it should also be available when installing/loading the packages used for figure reproduction.
 
 ```r
+options(timeout = max(600, getOption("timeout")))
 install.packages(c("gemtc", "netmeta", "ggplot2", "gridExtra", "coda", "remotes"))
 
 # Additional packages for refitting the Ramsberg model from the source data:
@@ -52,9 +55,19 @@ remotes::install_github(
 )
 ```
 
-The package repository is public. Access to this reproducibility repository may require authorization if it is private. The `nmadb` package and its online database are not required to reproduce either the figures or the Ramsberg model.
+Both repositories are public. The `nmadb` package and its online database are not required to reproduce either the figures or the Ramsberg model.
 
-The original Ramsberg model-fitting session used R 4.6.0, gemtc 1.1-2, coda 0.19-4.1, nmadb 1.2.0, and rjags 4-17. The full session record is available in [model_session_info.txt](results/model_session_info.txt). This session also recorded netmeta 3.7-0 and ggplot2 4.0.3. Matching software versions is recommended when refitting models or comparing output.
+The original Ramsberg model-fitting session used R 4.6.0, gemtc 1.1-2, coda 0.19-4.1, nmadb 1.2.0, and rjags 4-17. The full session record is available in [model_session_info.txt](results/model_session_info.txt). This session also recorded netmeta 3.7-0 and ggplot2 4.0.3. The figure-generation session is recorded separately in [figure_session_info.txt](results/figure_session_info.txt). Matching software versions is recommended when refitting models or comparing output.
+
+If CRAN downloads time out, try a working CRAN mirror and a longer timeout, then retry only the missing packages. In particular, `igraph` and `stringi` are transitive dependencies that may need to be installed successfully before figure generation or model refitting. On systems where binary packages are unavailable, source builds may require a compiler and system libraries. Verify that the required namespaces load before proceeding:
+
+```r
+required_packages <- c("gemtc", "netmeta", "ggplot2", "gridExtra", "coda", "barviz")
+stopifnot(all(vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)))
+stopifnot(packageVersion("ggplot2") >= "4.0.0")
+# For optional model refitting:
+# stopifnot(requireNamespace("tidyverse", quietly = TRUE))
+```
 
 ## Data sources
 
@@ -81,6 +94,16 @@ The archived database record, [nmadb_Ramsberg2012_record.rds](data/nmadb_Ramsber
 The reconstructed arm-level data were verified against both the archived prepared data and the network input stored in the original fitted model. Both comparisons were exact.
 
 The original published arm-level data are available in [Table S2](https://doi.org/10.1371/journal.pone.0042003.s002) of Ramsberg et al. (2012). A copy of the supplementary Word document ([Ramsberg2012_TableS2.doc](data/Ramsberg2012_TableS2.doc)) and its CSV transcription ([Ramsberg2012_TableS2.csv](data/Ramsberg2012_TableS2.csv)) are included in `data/`. We programmatically compared the published treatment identities, sample sizes, remission counts, and within-study treatment pairings with the data retrieved from `nmadb`. All 87 studies and 174 treatment arms matched exactly, after harmonizing treatment names and allowing for differences in study and arm order.
+
+### Verify the published Ramsberg data (optional)
+
+From the repository root, run:
+
+```r
+source("scripts/verify_Ramsberg2012_data.R")
+```
+
+The [verification script](scripts/verify_Ramsberg2012_data.R) uses only base R. It verifies the archived database observations and treatment mapping against the prepared input, then compares both arms of each study with the CSV transcription of Table S2. It checks treatment identities, sample sizes and remission counts jointly, allowing for differences in study order, arm order and documented treatment-name variants. A successful check confirms 87 uniquely matched studies, 174 treatment arms, 17 treatments, 19,878 patients evaluated and 8,370 patients achieving remission. A study-level crosswalk is written to `reproduced/data_verification/TableS2_study_matches.csv`. No original files are modified. The script verifies the CSV transcription rather than parsing the supplementary Word document directly.
 
 ## Reproducing the figures from the saved posterior samples
 
@@ -110,7 +133,7 @@ The script computes posterior ranking probabilities, orders the treatments by de
 
 The script reads the saved Ramsberg model and treatment mapping from `data/`. It writes the newly generated PDFs to `reproduced/figures/LuAdes/` and `reproduced/figures/Ramsberg/`, along with `Figure_Dimensions.csv` and `Session_Info.txt` in `reproduced/figures/`. The original figures in [figures/](figures/) are retained without modification.
 
-The final command in the script opens the output folder on macOS. On other operating systems, omit that command if necessary.
+The final command opens the output folder only on macOS; no change is needed on other operating systems.
 
 All eight figures use a 9 × 6 inch PDF canvas (54 square inches). This ensures equal physical figure size, not necessarily identical internal plotting-panel areas.
 
@@ -173,6 +196,8 @@ Run from the repository root. The newly fitted model, treatment mapping, input d
 source("scripts/generate_Ramsberg2012_model_data.R")
 ```
 
+We independently fit a Bayesian NMA model to the published arm-level data. The original paper describes the main model structure and the use of uninformative priors, but the exact prior parameters and MCMC settings were not identified in the available materials. This is a reproduction of our own analysis, not an attempt to reproduce the original WinBUGS posterior samples or cost-effectiveness analysis.
+
 The model settings are:
 
 | Setting | Value |
@@ -193,9 +218,9 @@ Study-specific baselines and basic treatment effects have normal priors centered
 
 The script reports potential scale reduction factors (PSRFs) and effective sample sizes (ESS). The convergence diagnostics for the saved fit are available in [MCMC_diagnostics.csv](results/MCMC_diagnostics.csv).
 
-### Verification against the original analysis
+### Verification against our archived fitted model
 
-After refitting the model, the posterior MCMC sample matrices and the ranking probability matrices can be compared with those from the original analysis:
+After refitting the model, the posterior MCMC sample matrices and the ranking probability matrices can be compared with those from our archived fit (not posterior draws from Ramsberg et al. (2012)):
 
 ```r
 result_original <- readRDS("data/gemtc_model_result.rds")
@@ -245,4 +270,3 @@ To generate figures from a new fit, set `ramsberg_source <- file.path("reproduce
 - Matthias Schonlau
 
 University of Waterloo
-
